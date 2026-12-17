@@ -10,7 +10,7 @@ public class SastAstService {
     public List<SastFinding> analyze(String language, String sourceCode) {
         // TODO(student): Integrate Tree-sitter + Semgrep / SpotBugs / ESLint
         List<SastFinding> findings = new ArrayList<>();
-        String[] lines = sourceCode.split("\R");
+        String[] lines = sourceCode.split("\\R");
         for (int i = 0; i < lines.length; i++) {
             String line = lines[i];
             if (line.contains("executeQuery(") || line.contains("cursor.execute(")) {
